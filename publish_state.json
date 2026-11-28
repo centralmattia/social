@@ -310,5 +310,15 @@
       "https://central-social.s3.fr-par.scw.cloud/social/e970171ed7b042e1a224205e0023a480/central-plus.mp4"
     ],
     "media_url": "https://central-social.s3.fr-par.scw.cloud/social/e970171ed7b042e1a224205e0023a480/central-plus.mp4"
+  },
+  "b4a91c7800164491a1e246aba004be43": {
+    "status": "needs_review",
+    "attempts": 1,
+    "last_error": "Esito di media_publish incerto, controlla il profilo prima di riprovare: Meta API 9007: Media ID is not available",
+    "provider_container_id": "18136438597819943",
+    "media_urls": [
+      "https://central-social.s3.fr-par.scw.cloud/social/b4a91c7800164491a1e246aba004be43/17ccacdd-8618-4dbf-899c-6756df7d48e1.jpeg"
+    ],
+    "media_url": "https://central-social.s3.fr-par.scw.cloud/social/b4a91c7800164491a1e246aba004be43/17ccacdd-8618-4dbf-899c-6756df7d48e1.jpeg"
   }
 }
