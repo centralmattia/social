@@ -323,7 +323,7 @@
   },
   "4eeba338eeb64d369c7a5c30400f1d86": {
     "status": "pending",
-    "attempts": 1,
+    "attempts": 2,
     "last_error": "Meta API 190: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.",
     "media_urls": [
       "https://central-social.s3.fr-par.scw.cloud/social/4eeba338eeb64d369c7a5c30400f1d86/central-inverno.mp4"
