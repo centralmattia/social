@@ -2,8 +2,10 @@ name: Central Social Autopilot
 # Pubblica SOLO le bozze approvate (status "pending") la cui ora (due_at in queue.json) è passata.
 # Gli orari non si scrivono qui: stanno in queue.json, proposti da Claude e confermati da te.
 # L'Action scrive solo publish_state.json (stato dei post); queue.json lo modifichi solo tu: nessun conflitto.
-# Il controllo parte ogni 30 minuti tra le 05:00 e le 20:30 UTC (06:00-22:30 ora italiana, 07:00-23:30 con ora legale):
-# GitHub può ritardare l'avvio anche di 15-30 minuti, quindi l'orario reale è approssimativo.
+# GitHub avvia le esecuzioni programmate in modo irregolare (qui 2-4 al giorno, anche con ore di ritardo).
+# Per questo ogni esecuzione programmata che parte prima dell'orario di un post (fino a 5 ore e mezza prima)
+# resta in attesa fino a quell'orario con attendi_prossimo.py, poi ricarica la coda e pubblica puntuale.
+# Minuti :07 e :37 invece di :00/:30, che su GitHub sono gli orari più affollati.
 on:
   workflow_dispatch:
     inputs:
@@ -14,7 +16,7 @@ on:
         options: [dry-run, live]
         default: dry-run
   schedule:
-    - cron: "*/30 5-20 * * *"
+    - cron: "7,37 5-20 * * *"
 permissions:
   contents: write
 concurrency:
@@ -23,7 +25,7 @@ concurrency:
 jobs:
   publish-approved-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 355
     env:
       ALLOW_LIVE_PUBLISH: ${{ vars.ALLOW_LIVE_PUBLISH }}
       RUN_MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode }}
@@ -35,6 +37,14 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -r requirements.txt
+      - name: Wait for next approved post
+        if: ${{ github.event_name == 'schedule' }}
+        timeout-minutes: 335
+        run: |
+          python attendi_prossimo.py
+          # dopo l'attesa ricarica queue.json e publish_state.json: possono essere cambiati nel frattempo
+          git fetch --depth=1 origin "${GITHUB_REF_NAME}"
+          git reset --hard FETCH_HEAD
       - name: Publish approved queue or dry-run
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
