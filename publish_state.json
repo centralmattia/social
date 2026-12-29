@@ -350,5 +350,17 @@
       "https://central-social.s3.fr-par.scw.cloud/social/4eeba338eeb64d369c7a5c30400f1d86/central-inverno.mp4"
     ],
     "media_url": "https://central-social.s3.fr-par.scw.cloud/social/4eeba338eeb64d369c7a5c30400f1d86/central-inverno.mp4"
+  },
+  "02b17395e746477c919131fd2f57d952": {
+    "status": "published",
+    "attempts": 1,
+    "provider_id": "18124913887769227",
+    "provider_status": "published",
+    "published_url": "https://www.instagram.com/reel/Dhi6yr7hZNR/",
+    "provider_container_id": "18142240129819943",
+    "media_urls": [
+      "https://central-social.s3.fr-par.scw.cloud/social/02b17395e746477c919131fd2f57d952/central-mappa.mp4"
+    ],
+    "media_url": "https://central-social.s3.fr-par.scw.cloud/social/02b17395e746477c919131fd2f57d952/central-mappa.mp4"
   }
 }
